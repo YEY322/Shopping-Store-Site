@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accsoria | Online Alışveriş</title>
+   <link rel="icon" href="favicon.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="hamburger-menu" id="hamburger-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <div class="logo" onclick="goHome()" style="cursor: pointer;">ACCSORIA</div>
+        </div>
+        
+        <div class="nav-collapsible" id="nav-menu">
+            <div class="nav-center-tools">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Ürün veya marka ara...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="filter-box">
+                    <select id="price-filter">
+                        <option value="all">Sıralama: Önerilen</option>
+                        <option value="1500">1.500 TL Altı</option>
+                        <option value="3000">3.000 TL Altı</option>
+                        <option value="high">3.000 TL ve Üzeri</option>
+                    </select>
+                </div>
+            </div>
+            <ul class="nav-links mobile-links">
+                <li><a href="#" onclick="goHome()">Ana Sayfa</a></li>
+                <li><a href="#" id="open-favorites-mobile">Favorilerim</a></li>
+                <li><a href="#" class="about-trigger">Hakkımızda</a></li>
+                <li><a href="#">İletişim</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-right">
+            <ul class="nav-links desktop-links">
+                <li><a href="#" onclick="goHome()">Ana Sayfa</a></li>
+                <li><a href="#" id="open-favorites-desktop">Favorilerim</a></li>
+                <li><a href="#" class="about-trigger">Hakkımızda</a></li>
+                <li><a href="#">İletişim</a></li>
+            </ul>
+            <button id="dark-mode-toggle" class="mode-btn"><i class="fas fa-moon"></i></button>
+            <div class="cart" id="cart-icon">
+                <i class="fas fa-shopping-cart"></i> 
+                <span class="cart-badge" id="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home-view">
+        
+        <header class="hero-slider">
+            <div class="slider-wrapper">
+                <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070');">
+                    <div class="slide-content">
+                        <h1>Yeni Sezon İndirimi</h1>
+                        <p>%50'ye varan fırsatları kaçırma!</p>
+                        <button onclick="scrollToProducts()">Keşfet</button>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070');">
+                    <div class="slide-content">
+                        <h1>Teknoloji Günleri</h1>
+                        <p>En yeni aksesuarlar burada.</p>
+                        <button onclick="scrollToProducts()">İncele</button>
+                    </div>
+                </div>
+                <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070');">
+                    <div class="slide-content">
+                        <h1>Tarzını Yansıt</h1>
+                        <p>Sana özel koleksiyonlar.</p>
+                        <button onclick="scrollToProducts()">Alışverişe Başla</button>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+        </header>
+
+        <section class="flash-sale">
+            <div class="flash-content">
+                <h2>🔥 GÜNÜN FIRSATI</h2>
+                <p>Seçili ürünlerde büyük indirim bitmek üzere!</p>
+            </div>
+            <div class="countdown">
+                <div class="time-box"><span id="hours">05</span><small>Saat</small></div>
+                <div class="time-box"><span id="minutes">42</span><small>Dakika</small></div>
+                <div class="time-box"><span id="seconds">18</span><small>Saniye</small></div>
+            </div>
+        </section>
+
+        <section class="products-section"> 
+            <h2>Öne Çıkan Ürünler</h2>
+            <div class="product-grid">
+                <div class="product-card" style="cursor: pointer;">
+                    <span class="card-badge" style="background:#f39c12">Çok Satan</span>
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Saat">
+                    <div class="product-info">
+                        <h3>Minimalist Saat</h3>
+                        <p>Gümüş Kordon, Su Geçirmez</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">1.500 TL</span>
+                                <span class="price">1.250 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500" alt="Saat">
+                    <div class="product-info">
+                        <h3>Deri Kayışlı Saat</h3>
+                        <p>Klasik sevenler için.</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">2.000 TL</span>
+                                <span class="price">1.800 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <span class="card-badge" style="background:#2ecc71">Kargo Bedava</span>
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Kulaklık">
+                    <div class="product-info">
+                        <h3>Premium Kulaklık</h3>
+                        <p>Stüdyo kalitesinde ses.</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">3.000 TL</span>
+                                <span class="price">2.499 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=500" alt="Mouse">
+                    <div class="product-info">
+                        <h3>Gaming Mouse</h3>
+                        <p>Yüksek DPI, RGB Işıklı</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">1.000 TL</span>
+                                <span class="price">850 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <span class="card-badge">Fırsat</span>
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1595225476474-87563907a212?w=500" alt="Klavye">
+                    <div class="product-info">
+                        <h3>Mekanik Klavye</h3>
+                        <p>Blue Switch, Türkçe Q</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">1.800 TL</span>
+                                <span class="price">1.500 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500" alt="Kamera">
+                    <div class="product-info">
+                        <h3>Retro Kamera</h3>
+                        <p>Analog Film Deneyimi</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">4.500 TL</span>
+                                <span class="price">4.200 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500" alt="Lens">
+                    <div class="product-info">
+                        <h3>50mm Lens</h3>
+                        <p>Portre çekimleri için ideal.</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">3.500 TL</span>
+                                <span class="price">3.100 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <span class="card-badge" style="background:#e74c3c">%20 İndirim</span>
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500" alt="Gözlük">
+                    <div class="product-info">
+                        <h3>Aviator Gözlük</h3>
+                        <p>UV400 Tam Koruma</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">800 TL</span>
+                                <span class="price">650 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500" alt="Bere">
+                    <div class="product-info">
+                        <h3>Yün Bere</h3>
+                        <p>Sıcak tutan pamuklu doku.</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">300 TL</span>
+                                <span class="price">250 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <span class="card-badge">Tükeniyor</span>
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1606503825008-909a61b7b08f?w=500" alt="Cüzdan">
+                    <div class="product-info">
+                        <h3>Deri Cüzdan</h3>
+                        <p>%100 Hakiki Deri</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">600 TL</span>
+                                <span class="price">450 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" alt="Çanta">
+                    <div class="product-info">
+                        <h3>Sırt Çantası</h3>
+                        <p>Su geçirmez kumaş.</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">1.500 TL</span>
+                                <span class="price">1.200 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card" style="cursor: pointer;">
+                    <button class="fav-btn"><i class="far fa-heart"></i></button>
+                    <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=500" alt="Çanta">
+                    <div class="product-info">
+                        <h3>Seyahat Çantası</h3>
+                        <p>Geniş hacimli.</p>
+                        <div class="price-row">
+                            <div class="price-group">
+                                <span class="old-price">2.200 TL</span>
+                                <span class="price">1.850 TL</span>
+                            </div>
+                            <button class="add-to-cart">Sepete Ekle</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div> <div id="product-detail-view" style="display: none;">
+        <div class="breadcrumb" style="padding: 20px 5%; color: #777; cursor: pointer;">
+            <span onclick="goHome()">Ana Sayfa</span> 
+            <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin:0 10px;"></i> 
+            <span id="pdp-category">Aksesuar</span> 
+            <i class="fas fa-chevron-right" style="font-size: 0.7rem; margin:0 10px;"></i> 
+            <span id="pdp-breadcrumb-title" style="color:#333; font-weight:600;">Ürün Adı</span>
+        </div>
+
+        <div class="product-detail-container">
+            <div class="detail-gallery">
+                <img id="pdp-img" src="" alt="Ürün Resmi">
+            </div>
+            <div class="detail-info">
+                <h1 id="pdp-title">Ürün Adı</h1>
+                <div class="rating-row">
+                    <span class="stars">⭐⭐⭐⭐⭐</span>
+                    <span class="rating-text">4.9 (1.240 Değerlendirme)</span>
+                </div>
+                <div class="pdp-price-box">
+                    <span id="pdp-old-price" class="old-price"></span>
+                    <span id="pdp-price" class="main-price"></span>
+                </div>
+                <div class="pdp-actions">
+                    <button id="pdp-add-to-cart" class="add-to-cart-btn-large">Sepete Ekle</button>
+                    <button class="fav-btn-large"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="delivery-info">
+                    <div><i class="fas fa-truck"></i> 24 Saatte Kargoda</div>
+                    <div><i class="fas fa-box-open"></i> Ücretsiz İade</div>
+                </div>
+                <div class="product-description">
+                    <h3>Ürün Özellikleri</h3>
+                    <p id="pdp-desc">Bu ürün Accsoria kalitesiyle üretilmiştir. Günlük kullanım için idealdir, dayanıklı malzemelerden yapılmıştır.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="reviews-section">
+            <h3>Ürün Değerlendirmeleri</h3>
+            <div class="review-card">
+                <div class="review-header"><span>Ahmet Y.</span><span>2 gün önce</span></div>
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>Paketleme harikaydı, ürün görseldeki gibi.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header"><span>Ayşe K.</span><span>1 hafta önce</span></div>
+                <div class="stars">⭐⭐⭐⭐★</div>
+                <p>Beklediğimden biraz daha küçük ama kalitesi çok iyi.</p>
+            </div>
+        </section>
+
+        <section class="similar-products-section">
+            <h3>Bu Ürünü Alanlar Bunları da Aldı</h3>
+            <div class="product-grid" id="similar-products-grid"></div>
+        </section>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Hakkımızda</h3>
+                <p>2025 yılında kurulan Accsoria, tarzını detaylarla tamamlamak isteyenler için seçkin aksesuarlar sunar.</p>
+            </div>
+            <div class="footer-middle">
+                <h3>Hızlı Linkler</h3>
+                <a href="#">Sipariş Takibi</a>
+                <a href="#">Teslimat ve İade</a>
+                <a href="#">Sıkça Sorulan Sorular</a>
+            </div>
+            <div class="footer-social">
+                <h3>Bizi Takip Edin</h3>
+                <div class="social-icons">
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Accsoria - Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+
+    <section id="checkout-screen" class="checkout-screen" style="display: none;">
+        <div class="checkout-container">
+            <div class="checkout-left">
+                <h2><i class="fas fa-lock" style="color: #27ae60;"></i> Güvenli Ödeme</h2>
+                
+                <div class="card-icons">
+                    <i class="fab fa-cc-visa" style="color:#1a1f71;"></i>
+                    <i class="fab fa-cc-mastercard" style="color:#eb001b;"></i>
+                    <i class="fab fa-cc-amex" style="color:#2e77bc;"></i>
+                </div>
+
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label>Kart Üzerindeki İsim</label>
+                        <input type="text" placeholder="Ad Soyad" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kart Numarası</label>
+                        <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ay / Yıl</label>
+                            <input type="text" placeholder="AA/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CVV / CVC</label>
+                            <input type="text" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Teslimat Adresi</label>
+                        <textarea rows="3" placeholder="Açık adresiniz..." required></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="checkout-right">
+                <h3>Sipariş Özeti</h3>
+                <div style="margin: 20px 0; border-bottom: 1px solid #eee;"></div>
+                
+                <div id="checkout-items-list">
+                    </div>
+
+                <div class="summary-row" style="margin-top:20px;">
+                    <span>Ara Toplam</span>
+                    <span id="sub-total">0 TL</span>
+                </div>
+                <div class="summary-row">
+                    <span>Kargo</span>
+                    <span style="color:#2ecc71;">Bedava</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span>TOPLAM</span>
+                    <span id="final-total">0 TL</span>
+                </div>
+
+                <button class="pay-btn" id="confirm-payment">Güvenle Öde</button>
+                <span class="back-link" id="back-to-shop">Alışverişe Devam Et</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="side-cart" class="side-cart">
+        <div class="cart-header">
+            <h3>Sepetim</h3>
+            <button id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <p class="empty-msg">Sepetiniz şu an boş.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Toplam:</span>
+                <span id="cart-total">0 TL</span>
+            </div>
+            <button class="checkout-btn">Alışverişi Tamamla</button>
+        </div>
+    </div>
+
+    <div id="side-favorites" class="side-cart">
+        <div class="cart-header">
+            <h3>Favorilerim</h3>
+            <button id="close-favorites"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="favorites-items-container" class="cart-items">
+            <p class="empty-msg">Favori ürününüz yok.</p>
+        </div>
+    </div>
+
+    <div id="about-modal" class="modal">
+        <div class="modal-content about-modal-content">
+            <span class="close-about">&times;</span>
+            <h2>Accsoria Hakkında</h2>
+            <p>2025 yılında kurulan Accsoria, tarzını detaylarla tamamlamak isteyenler için seçkin aksesuarlar sunar.</p>
+            <div class="about-stats">
+                <div><span>10k+</span><p>Mutlu Müşteri</p></div>
+                <div><span>500+</span><p>Ürün Çeşidi</p></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay"></div>
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
